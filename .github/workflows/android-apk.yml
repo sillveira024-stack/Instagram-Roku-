@@ -34,6 +34,12 @@ jobs:
         working-directory: Instagram-Roku-Rebuild
         run: npx expo prebuild --platform android --clean
 
+      - name: Pin compatible Gradle version
+        working-directory: Instagram-Roku-Rebuild
+        run: |
+          sed -i 's#gradle-[0-9.]*-all.zip#gradle-8.14.3-all.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          cat android/gradle/wrapper/gradle-wrapper.properties
+
       - name: Build release APK
         working-directory: Instagram-Roku-Rebuild/android
         run: |
