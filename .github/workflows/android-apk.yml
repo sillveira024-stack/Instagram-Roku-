@@ -11,9 +11,6 @@ on:
 jobs:
   android-apk:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Instagram-Roku-Rebuild
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,8 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: Instagram-Roku-Rebuild/package-lock.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -32,9 +27,11 @@ jobs:
           java-version: "17"
 
       - name: Install dependencies
+        working-directory: Instagram-Roku-Rebuild
         run: npm install --legacy-peer-deps
 
       - name: Generate native Android project
+        working-directory: Instagram-Roku-Rebuild
         run: npx expo prebuild --platform android --clean
 
       - name: Build release APK
